@@ -1,0 +1,16 @@
+# Start: docker compose up
+# Separate from the API, which must be running on http://localhost:3000
+name: portocalla-temp-ui
+
+services:
+  ui:
+    build: .
+    container_name: portocalla-temp-ui
+    restart: unless-stopped
+    init: true
+    ports:
+      # Reachable only from this computer
+      - "127.0.0.1:5555:5555"
+    volumes:
+      # Changes in src show up in the browser without a rebuild
+      - ./src:/app/src:ro
